@@ -1,0 +1,41 @@
+body {
+    background-color: #d9d2c8;
+    overflow-x: hidden;
+}
+
+.heading-container {
+    background: url("/assets/forestt2.jpeg");
+    background-size: cover;
+    margin: 1rem;
+    /* outline: 10px #355F2E solid;
+    outline-offset: 1em; */
+    height: 100vh;
+}
+
+.map-container {
+    background: url("/assets/pastell.jpg");
+    background-size: cover;
+    opacity: 0.5;
+    margin: 1rem;
+    height: 100dvh;
+}
+
+.uses-container {
+    background: url("/assets/waters1.jpg");
+    background-size: cover;
+    opacity: 0.5;
+    margin: 1rem;
+    height: 100vh;
+}
+
+.footer {
+    background: url("/assets/forestt1.jpg");
+    background-size: cover;
+    opacity: 0.5;
+    margin: 1rem;
+    height: 100vh;
+}
+
+.empty-container {
+    height: 100vh;
+}

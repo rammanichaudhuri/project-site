@@ -1,0 +1,504 @@
+/* ── Reset & wrapper ── */
+.wrapper {
+    background: #8644A2;
+    color: #000000;
+    font-family: "Unbounded", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: 4rem;
+    padding: 1rem;
+    font-style: normal;
+    overflow-x: hidden;
+}
+
+/* ── INTRO ── */
+.intro {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    position: relative;
+    overflow: hidden;
+}
+
+.introBg {
+    position: absolute;
+    inset: -10%;
+    background-image: url('/assets/squid.jpg');
+    /* ← put your image in /public */
+    background-size: cover;
+    background-position: center;
+    filter: brightness(1) saturate(1.2);
+    will-change: transform;
+    transition: transform 0.1s linear;
+}
+
+.introContent {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    letter-spacing: 0.08em;
+    padding: 4rem 4rem;
+}
+
+.introEyebrow {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    color: rgba(245, 240, 232, 0.5);
+    margin-bottom: 1.5rem;
+}
+
+.introTitle {
+    font-family: "Unbounded", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 0.95;
+    margin-bottom: 1rem;
+}
+
+.introTitle em {
+    font-style: italic;
+    display: block;
+}
+
+.introSub {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin: 0 7rem;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+.scrollHint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.75);
+    z-index: 2;
+    margin-bottom: 4px;
+}
+
+.scrollLine {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(60, 54, 43, 0.35), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+}
+
+.buildingContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4rem;
+}
+
+.buildingWrapper {
+    background-color: #dd6645;
+    margin-top: 2rem;
+    font-size: large;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+    justify-self: center;
+    gap: 14px;
+    width: 60vw;
+    max-width: 70vw;
+    height: 40vh;
+    border: 2px solid #ff6ec7;
+    border-radius: 20px;
+    padding: 28px 28px 24px;
+    box-shadow: 6px 6px 0px #ffe156, 12px 12px 0px rgba(255, 110, 199, 0.2);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.wobble {
+    animation: wobbleAnim 0.5s ease;
+}
+
+@keyframes wobbleAnim {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    15% {
+        transform: rotate(-2deg) scale(1.02);
+    }
+
+    30% {
+        transform: rotate(2deg) scale(1.02);
+    }
+
+    45% {
+        transform: rotate(-1deg);
+    }
+
+    60% {
+        transform: rotate(1deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+.corner {
+    position: absolute;
+    font-size: 1rem;
+    color: #ffe156;
+    line-height: 1;
+    animation: starSpin 6s linear infinite;
+}
+
+.tl {
+    top: 10px;
+    left: 14px;
+}
+
+.tr {
+    top: 10px;
+    right: 14px;
+    animation-direction: reverse;
+}
+
+@keyframes starSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.label {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: #ff6ec7;
+    text-align: center;
+    letter-spacing: 0.02em;
+    margin-bottom: 2px;
+}
+
+.textareaWrap {
+    position: relative;
+}
+
+.textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 14px 16px 30px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1.5px solid rgba(255, 110, 199, 0.3);
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    color: #faf6f0;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    caret-color: #ffe156;
+}
+
+.textarea:focus {
+    border-color: #43e8d8;
+    box-shadow: 0 0 0 3px rgba(67, 232, 216, 0.12),
+        inset 0 0 20px rgba(67, 232, 216, 0.04);
+}
+
+.textarea::placeholder {
+    color: rgba(250, 246, 240, 0.22);
+    font-style: italic;
+}
+
+.textarea:focus~.charCount {
+    color: #43e8d8;
+}
+
+.charCount {
+    position: absolute;
+    bottom: 10px;
+    right: 14px;
+    font-size: 0.65rem;
+    font-family: 'Fraunces', serif;
+    color: rgba(255, 110, 199, 0.4);
+    pointer-events: none;
+    transition: color 0.3s;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.buttons button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.buttons button:active {
+    transform: scale(0.97) !important;
+}
+
+.btnSubmit {
+    background: linear-gradient(135deg, #ff6ec7, #ffe156);
+    color: #0e0c0a;
+    box-shadow: 0 4px 18px rgba(255, 110, 199, 0.4), 3px 3px 0 #ffe156;
+}
+
+.btnSubmit:hover {
+    transform: translateY(-2px) rotate(-1deg);
+    box-shadow: 0 8px 28px rgba(255, 110, 199, 0.55), 3px 3px 0 #ffe156;
+}
+
+.btnSubmit:hover .btnIcon {
+    transform: rotate(72deg);
+}
+
+.btnCancel {
+    background: transparent;
+    color: rgba(250, 246, 240, 0.55);
+    border: 1.5px solid rgba(250, 246, 240, 0.12);
+}
+
+.btnCancel:hover {
+    transform: translateY(-2px) rotate(1deg);
+    border-color: #43e8d8;
+    color: #43e8d8;
+    box-shadow: 0 4px 16px rgba(67, 232, 216, 0.15);
+}
+
+.btnCancel:hover .btnIcon {
+    transform: rotate(90deg);
+}
+
+.btnIcon {
+    font-size: 0.8rem;
+    transition: transform 0.3s;
+}
+
+@keyframes scrollPulse {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scaleY(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scaleY(1.2);
+    }
+}
+
+/* ── SCENES ── */
+.sceneWrapper {
+    position: relative;
+}
+
+.scene {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+/* Gradient overlays */
+.sceneOdd::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* background: linear-gradient(to left, rgba(26,23,20,0) 0%, rgba(139, 124, 108, 0.75) 70%);
+  z-index: 1; */
+}
+
+.sceneEven::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* background: linear-gradient(to right, rgba(26,23,20,0) 0%, rgba(26,23,20,0.75) 70%);
+  z-index: 1; */
+}
+
+.sceneBg {
+    position: absolute;
+    inset: -15%;
+    background-size: cover;
+    background-position: center;
+    will-change: transform;
+}
+
+/* ── Scene content alignment ── */
+.sceneOdd .sceneContent {
+    margin-left: auto;
+    margin-right: 8vw;
+    text-align: right;
+}
+
+.sceneEven .sceneContent {
+    margin-left: 8vw;
+    text-align: left;
+}
+
+.sceneContent {
+    position: relative;
+    z-index: 2;
+    max-width: 380px;
+    padding: 2rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.sceneContent.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.sceneNumber {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 232, 0.4);
+    margin-bottom: 1.2rem;
+}
+
+.sceneTitle {
+    font-family: "Unbounded", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+}
+
+.sceneTitle em {
+    font-style: italic;
+    display: block;
+}
+
+.sceneDesc {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: rgba(245, 240, 232, 0.6);
+    max-width: 300px;
+}
+
+.sceneOdd .sceneDesc {
+    margin-left: auto;
+}
+
+.sceneEven .sceneDesc {
+    margin-left: 0;
+}
+
+/* ── Background images — add your images to /public and update these ── */
+.scene1 {
+    background: linear-gradient(135deg, #fef7dc 0%, #e0d3a6 50%, #e7ca96 100%);
+}
+
+.scene2 {
+    background-image: url("/assets/grainy6.jpg");
+    filter: brightness(1) saturate(0.9);
+}
+
+.scene3 {
+    background: linear-gradient(135deg, #892d66 0%, #ca5eba 50%, #fcbdff 100%);
+}
+
+.scene4 {
+    background-image: url("/assets/grainy9.jpg");
+    filter: brightness(1) saturate(0.9)
+}
+
+.scene5 {
+    background: linear-gradient(135deg, #1c0faa 0%, #0d1530 50%, #080d20 100%);
+}
+
+/* ── Divider ── */
+.sceneDivider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(245, 240, 232, 0.08), transparent);
+}
+
+/* ── OUTRO ── */
+.outro {
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem;
+    position: relative;
+}
+
+.outro::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(245, 240, 232, 0.03) 0%, transparent 70%);
+}
+
+.outroLabel {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(245, 240, 232, 0.3);
+    margin-bottom: 2rem;
+}
+
+.outroTitle {
+    font-family: "Unbounded", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1.1;
+    margin-bottom: 2.5rem;
+}
+
+.outroCta {
+    display: inline-block;
+    border: 1px solid rgba(245, 240, 232, 0.25);
+    padding: 0.9rem 2.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #f5f0e8;
+    transition: all 0.4s;
+}
+
+.outroCta:hover {
+    background: rgba(245, 240, 232, 0.08);
+    border-color: rgba(245, 240, 232, 0.5);
+    letter-spacing: 0.4em;
+}
