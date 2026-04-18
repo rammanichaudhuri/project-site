@@ -19,15 +19,15 @@ const PillNav = ({ className }) => {
 
   return (
     <nav className={className}>
-      <div className="flex space-x-2 bg-[#E59BE9] p-1 shadow-inner">
+      <div className="flex space-x-2 bg-[#0f0f1a] p-1 shadow-inner border border-[#ffffff10] rounded-full">
         {navItems.map((item) => (
           <Link
             key={item.id}
             href={item.href}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
               activeSegment === item.segment
-                ? 'bg-[] text-gray-900 shadow-md' // Active state styling (the "pill")
-                : 'text-gray-600 hover:bg-gray-300' // Inactive state styling
+                ? 'bg-[#c77dff] text-[#07070f] shadow-md'
+                : 'text-gray-300 hover:bg-[#1e1e30]'
             }`}
           >
             {item.title}

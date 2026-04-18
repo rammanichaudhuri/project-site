@@ -1,7 +1,7 @@
 /* ── Reset & wrapper ── */
 .wrapper {
-    background: #8644A2;
-    color: #000000;
+    background: #07070f;
+    color: #f5f0e8;
     font-family: "Unbounded", sans-serif;
     font-optical-sizing: auto;
     font-weight: 600;
@@ -29,7 +29,7 @@
     /* ← put your image in /public */
     background-size: cover;
     background-position: center;
-    filter: brightness(1) saturate(1.2);
+    filter: brightness(0.5) saturate(1.2);
     will-change: transform;
     transition: transform 0.1s linear;
 }
@@ -69,7 +69,7 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     margin: 0 7rem;
-    color: rgba(0, 0, 0, 0.5);
+    color: rgba(245, 240, 232, 0.55);
 }
 
 .scrollHint {
@@ -84,7 +84,7 @@
     font-size: 0.6rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.75);
+    color: rgba(245, 240, 232, 0.6);
     z-index: 2;
     margin-bottom: 4px;
 }
@@ -92,7 +92,7 @@
 .scrollLine {
     width: 1px;
     height: 40px;
-    background: linear-gradient(to bottom, rgba(60, 54, 43, 0.35), transparent);
+    background: linear-gradient(to bottom, rgba(245, 240, 232, 0.35), transparent);
     animation: scrollPulse 2s ease-in-out infinite;
 }
 
@@ -104,7 +104,7 @@
 }
 
 .buildingWrapper {
-    background-color: #dd6645;
+    background-color: #130d24;
     margin-top: 2rem;
     font-size: large;
     position: relative;
@@ -421,7 +421,7 @@
 
 /* ── Background images — add your images to /public and update these ── */
 .scene1 {
-    background: linear-gradient(135deg, #fef7dc 0%, #e0d3a6 50%, #e7ca96 100%);
+    background: linear-gradient(135deg, #0b1a0e 0%, #060d07 50%, #0a1509 100%);
 }
 
 .scene2 {
@@ -430,7 +430,7 @@
 }
 
 .scene3 {
-    background: linear-gradient(135deg, #892d66 0%, #ca5eba 50%, #fcbdff 100%);
+    background: linear-gradient(135deg, #2d0a1e 0%, #1a0530 50%, #0d0318 100%);
 }
 
 .scene4 {
@@ -439,7 +439,7 @@
 }
 
 .scene5 {
-    background: linear-gradient(135deg, #1c0faa 0%, #0d1530 50%, #080d20 100%);
+    background: linear-gradient(135deg, #0e0860 0%, #060e1e 50%, #04060e 100%);
 }
 
 /* ── Divider ── */

@@ -103,7 +103,7 @@ export default function ParallaxGallery() {
                 <div className={styles.introBg} data-parallax="0.25" />
                 <div className={styles.introContent}>
                     <h1 className={styles.introTitle}>
-                        <TextPressure />
+                        <TextPressure textColor="#c77dff" />
                         <div style={{ margin: "0 4rem" }}>
                             <div>turn Side Project Ideas</div>
                             into Apps People
@@ -115,7 +115,7 @@ export default function ParallaxGallery() {
                 <div className={styles.scrollHint}>
                     {/* <div className={styles.scrollLine} /> */}
                     <span>what are you building?</span>
-                    <ArrowBigDown fill="#8644A2" />
+                    <ArrowBigDown fill="#c77dff" />
                 </div>
             </section>
 
